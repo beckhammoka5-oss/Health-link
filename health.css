@@ -106,3 +106,79 @@ ul li a:hover {
     gap: 14px;
   }
 }
+/* ================= HERO SECTION ================= */
+
+.hero{
+    background:#FAFFFC;
+    padding:80px 8%;
+}
+
+.hero-content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:1200px;
+    margin:auto;
+    gap:60px;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h1{
+    font-size:58px;
+    color:#2F5D50;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:18px;
+    color:#555;
+    line-height:32px;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+}
+
+.hero-btn{
+    text-decoration:none;
+    background:#ABE6CF;
+    color:#21413A;
+    padding:15px 30px;
+    border-radius:50px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    background:#8ED9B9;
+}
+
+.hero-btn2{
+    text-decoration:none;
+    border:2px solid #ABE6CF;
+    color:#2F5D50;
+    padding:15px 30px;
+    border-radius:50px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.hero-btn2:hover{
+    background:#ABE6CF;
+}
+
+.hero-image{
+    flex:1;
+    text-align:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:500px;
+}
