@@ -76,18 +76,19 @@
             <p>Request emergency medical support when immediate help is needed.</p>
         </a>
 
-        <div class="service-card">
+        <a href="#medical-records" class="service-card" id="recordsCard">
             <i class="fa-solid fa-file-medical"></i>
             <h3>Medical Records</h3>
             <p>Securely access and manage your healthcare records online.</p>
-        </div>
+        </a>
 
-        <div class="service-card">
+        <a href="#pharmacy-services" class="service-card" id="pharmacyCard">
             <i class="fa-solid fa-pills"></i>
             <h3>Pharmacy Services</h3>
             <p>Locate nearby pharmacies and receive prescription information.</p>
-        </div>
+        </a>
     </div>
+</section>
     <!-- ================= APPOINTMENT BOOKING ================= -->
 
 <section class="appointment-section" id="appointment-booking">
@@ -472,11 +473,18 @@ document.addEventListener("DOMContentLoaded", function() {
     const consultationCard = document.getElementById("consultationCard");
     const hospitalCard = document.getElementById("hospitalCard");
     const emergencyCard = document.getElementById("emergencyCard");
+    const recordsCard = document.getElementById("recordsCard");
+    const pharmacyCard = document.getElementById("pharmacyCard");
 
     const appointmentSection = document.querySelector(".appointment-section");
     const consultationSection = document.querySelector(".consultation-section");
     const hospitalSection = document.querySelector(".hospital-section");
     const emergencySection = document.querySelector(".emergency-section");
+    const recordsSection = document.querySelector(".records-section");
+    const pharmacySection = document.querySelector(".pharmacy-section");
+
+    const viewRecordsBtn = document.getElementById("viewRecordsBtn");
+    const requestRefillBtn = document.getElementById("requestRefillBtn");
 
     // Appointment Booking
     appointmentCard.addEventListener("click", function(e){
@@ -487,6 +495,8 @@ document.addEventListener("DOMContentLoaded", function() {
         consultationSection.style.display = "none";
         hospitalSection.style.display = "none";
         emergencySection.style.display = "none";
+        recordsSection.style.display = "none";
+        pharmacySection.style.display = "none";
 
         appointmentSection.scrollIntoView({
             behavior: "smooth"
@@ -501,6 +511,8 @@ document.addEventListener("DOMContentLoaded", function() {
         appointmentSection.style.display = "none";
         hospitalSection.style.display = "none";
         emergencySection.style.display = "none";
+        recordsSection.style.display = "none";
+        pharmacySection.style.display = "none";
 
         consultationSection.scrollIntoView({
             behavior: "smooth"
@@ -518,6 +530,8 @@ document.addEventListener("DOMContentLoaded", function() {
         appointmentSection.style.display = "none";
         consultationSection.style.display = "none";
         emergencySection.style.display = "none";
+        recordsSection.style.display = "none";
+        pharmacySection.style.display = "none";
 
         hospitalSection.scrollIntoView({
             behavior: "smooth"
@@ -535,6 +549,8 @@ document.addEventListener("DOMContentLoaded", function() {
         appointmentSection.style.display = "none";
         consultationSection.style.display = "none";
         hospitalSection.style.display = "none";
+        recordsSection.style.display = "none";
+        pharmacySection.style.display = "none";
 
         emergencySection.scrollIntoView({
             behavior: "smooth"
@@ -542,9 +558,151 @@ document.addEventListener("DOMContentLoaded", function() {
 
     });
 
+    // Medical Records
+    recordsCard.addEventListener("click", function (e) {
+
+        e.preventDefault();
+
+        recordsSection.style.display = "block";
+
+        appointmentSection.style.display = "none";
+        consultationSection.style.display = "none";
+        hospitalSection.style.display = "none";
+        emergencySection.style.display = "none";
+        pharmacySection.style.display = "none";
+
+        recordsSection.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    });
+
+    // Pharmacy Services
+    pharmacyCard.addEventListener("click", function (e) {
+
+        e.preventDefault();
+
+        pharmacySection.style.display = "block";
+
+        appointmentSection.style.display = "none";
+        consultationSection.style.display = "none";
+        hospitalSection.style.display = "none";
+        emergencySection.style.display = "none";
+        recordsSection.style.display = "none";
+
+        pharmacySection.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    });
+
+    viewRecordsBtn.addEventListener("click", function () {
+        const patientId = document.getElementById("recordPatientId").value.trim();
+        const email = document.getElementById("recordEmail").value.trim();
+        const recordDetails = document.getElementById("recordDetails");
+
+        if (!patientId || !email) {
+            alert("Please enter your Patient ID and Email to view records.");
+            return;
+        }
+
+        recordDetails.style.display = "block";
+        recordDetails.scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+
+    requestRefillBtn.addEventListener("click", function () {
+        const prescriptionName = document.getElementById("prescriptionName").value.trim();
+        const preferredPharmacy = document.getElementById("preferredPharmacy").value.trim();
+        const refillConfirmation = document.getElementById("refillConfirmation");
+
+        if (!prescriptionName || !preferredPharmacy) {
+            alert("Please enter the medicine name and preferred pharmacy.");
+            return;
+        }
+
+        refillConfirmation.style.display = "block";
+        refillConfirmation.scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+
 });
 
 </script>
+
+<section class="records-section" id="medical-records">
+
+    <h1>Medical Records</h1>
+
+    <p class="records-text">
+        Access your personal health records securely and review your medical history, prescriptions, and test results from anywhere.
+    </p>
+
+    <div class="records-overview">
+        <div class="record-summary">
+            <h2>Your Record Summary</h2>
+            <p>View recent visits, lab reports, prescriptions, and immunizations quickly.</p>
+        </div>
+
+        <div class="record-actions">
+            <label>Patient ID</label>
+            <input type="text" id="recordPatientId" placeholder="Enter Patient ID" />
+            <label>Email Address</label>
+            <input type="email" id="recordEmail" placeholder="Enter Email" />
+            <button type="button" id="viewRecordsBtn" class="action-btn">View Records</button>
+        </div>
+    </div>
+
+    <div id="recordDetails" class="record-details" style="display:none;">
+        <h2>Recent Medical Records</h2>
+        <ul>
+            <li>General checkup: Normal results</li>
+            <li>Blood test: All parameters within normal range</li>
+            <li>Prescription: Amoxicillin 500mg - 7 days</li>
+            <li>Vaccination: COVID-19 booster</li>
+        </ul>
+    </div>
+
+</section>
+
+<section class="pharmacy-section" id="pharmacy-services">
+
+    <h1>Pharmacy Services</h1>
+
+    <p class="pharmacy-text">
+        Find nearby pharmacies, request prescription refills, and learn when your medicines are ready for pickup.
+    </p>
+
+    <div class="pharmacy-tools">
+
+        <div class="pharmacy-card">
+            <h2>Nearby Pharmacies</h2>
+            <ul>
+                <li>HealthLink Pharmacy - Central Mall</li>
+                <li>CarePlus Pharmacy - Riverside</li>
+                <li>Wellness Pharmacy - Green Park</li>
+            </ul>
+        </div>
+
+        <div class="pharmacy-form">
+            <label>Prescription Name</label>
+            <input type="text" id="prescriptionName" placeholder="Enter medicine name" />
+            <label>Preferred Pharmacy</label>
+            <input type="text" id="preferredPharmacy" placeholder="Enter pharmacy location" />
+            <button type="button" id="requestRefillBtn" class="action-btn">Request Refill</button>
+        </div>
+
+    </div>
+
+    <div id="refillConfirmation" class="refill-confirmation" style="display:none;">
+        <h2>Refill Request Sent</h2>
+        <p>Your prescription refill request has been submitted. A pharmacist will contact you shortly to confirm availability.</p>
+    </div>
+
+</section>
+
 <section class="hospital-section" id="hospital-locator">
 
     <h1>Hospital Locator</h1>

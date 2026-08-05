@@ -334,11 +334,141 @@
 .option-box button:hover{
     background:#0096c7;
 }
+
+.records-section,
+.pharmacy-section,
 .appointment-section,
 .consultation-section,
 .hospital-section,
 .emergency-section{
     display: none;
+}
+
+.records-section,
+.pharmacy-section{
+    width:90%;
+    max-width:1100px;
+    margin:60px auto;
+    padding:40px;
+    background:#ffffff;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.records-section h1,
+.pharmacy-section h1{
+    text-align:center;
+    color:#0077b6;
+    margin-bottom:15px;
+}
+
+.records-text,
+.pharmacy-text{
+    text-align:center;
+    color:#555;
+    margin-bottom:35px;
+    line-height:1.7;
+}
+
+.records-overview,
+.pharmacy-tools{
+    display:grid;
+    gap:30px;
+    margin-top:30px;
+}
+
+.records-overview{
+    grid-template-columns:1fr;
+}
+
+.pharmacy-tools{
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+}
+
+.record-summary,
+.record-actions,
+.pharmacy-card,
+.pharmacy-form{
+    background:#f8fbff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.record-summary h2,
+.pharmacy-card h2{
+    color:#0077b6;
+    margin-bottom:15px;
+}
+
+.record-summary p,
+.pharmacy-card ul,
+.pharmacy-form label,
+.record-actions label{
+    color:#555;
+    line-height:1.7;
+}
+
+.pharmacy-card ul{
+    list-style:disc inside;
+    margin-top:15px;
+}
+
+.pharmacy-card li{
+    margin-bottom:10px;
+}
+
+.record-actions input,
+.pharmacy-form input{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    margin-bottom:18px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.action-btn{
+    display:inline-block;
+    background:#0077b6;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:14px 24px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.action-btn:hover{
+    background:#0096c7;
+}
+
+.record-details,
+.refill-confirmation{
+    background:#f8fbff;
+    padding:30px;
+    border-radius:15px;
+    margin-top:30px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.record-details h2,
+.refill-confirmation h2{
+    color:#0077b6;
+    margin-bottom:15px;
+}
+
+.record-details ul{
+    list-style:disc inside;
+    color:#555;
+    line-height:1.8;
+}
+
+.refill-confirmation p{
+    color:#555;
+    line-height:1.7;
 }
 
 .emergency-section{
