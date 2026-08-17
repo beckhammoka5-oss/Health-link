@@ -182,3 +182,66 @@ ul li a:hover {
     width:100%;
     max-width:500px;
 }
+
+/* ================= COMMON UI ELEMENTS ================= */
+
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+.section-heading{
+  text-align:center;
+  color:#2F5D50;
+  margin:30px 0 20px;
+  font-size:32px;
+}
+
+/* Cards */
+.card{
+  background:#ffffff;
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.06);
+}
+
+/* Forms */
+label{display:block;margin-bottom:8px;color:#333;font-weight:600}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  background:#fff;
+  font-size:15px;
+  color:#111827;
+  box-sizing:border-box;
+}
+
+textarea{min-height:100px}
+
+input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5a1;box-shadow:0 6px 18px rgba(96,165,161,0.08)}
+
+/* Buttons */
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btn-primary{background:#2C5F5D;color:#fff}
+.btn-secondary{background:transparent;color:#2C5F5D;border:1px solid #2C5F5D}
+.btn:active{transform:translateY(1px)}
+
+/* Utility helpers */
+.muted{color:#6b7280}
+.text-center{text-align:center}
+
+/* Responsive tweaks */
+@media (max-width:768px){
+  .hero-content{flex-direction:column;padding:40px 8%}
+  .hero-text h1{font-size:36px}
+}
+
